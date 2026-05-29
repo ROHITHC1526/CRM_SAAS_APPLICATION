@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead History & Details — Aether CRM</title>
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  
+  <style>
+    .detail-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    
+    .detail-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 450px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .note-item {
+      padding: 1rem;
+      border-radius: 8px;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full Application Wrapper -->
+  <div class="app-container">
+    
+    <!-- Sidebar Placeholder Container -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Content Wrapper Sibling -->
+    <div class="content-wrapper">
+      
+      <!-- Top Navbar Placeholder -->
+      <div id="navbar-container"></div>
+      
+      <!-- Main Page Content View -->
+      <main class="page-content">
+        
+        <!-- Back navigation row -->
+        <div class="mb-4 animate-fade-in delay-1">
+          <a href="/pages/leads.html" class="btn-ghost-secondary text-decoration-none py-2 px-3 btn-premium-press" style="border-radius: 50px;">
+            <i class="fa-solid fa-arrow-left me-2"></i> Back to Leads
+          </a>
+        </div>
+
+        <!-- Main Details Grid -->
+        <div class="row g-4">
+          
+          <!-- Left Column: Lead Info Cards -->
+          <div class="col-lg-5">
+            <div class="d-flex flex-column gap-4">
+              
+              <!-- Lead Core Info -->
+              <div class="card-premium p-4 animate-fade-in delay-1">
+                <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+                  <div>
+                    <h3 class="fw-bold m-0" id="detail-name" style="font-family:'Syne'">Loading...</h3>
+                    <span class="text-secondary mt-1 d-block" id="detail-company-sub">Acme Inc.</span>
+                  </div>
+                  <span class="badge-status" id="detail-status-badge">New</span>
+                </div>
+
+                <div class="row">
+                  <div class="col-6">
+                    <div class="detail-label">Email Address</div>
+                    <div class="detail-value" id="detail-email">--</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-label">Phone Number</div>
+                    <div class="detail-value" id="detail-phone">--</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="detail-label">Website</div>
+                    <div class="detail-value"><a href="#" target="_blank" id="detail-website" class="text-primary text-decoration-none">--</a></div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-label">Deal Size</div>
+                    <div class="detail-value fw-bold text-dark" id="detail-value">--</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-label">Priority</div>
+                    <div class="detail-value" id="detail-priority-slot">--</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-label">Lead Source</div>
+                    <div class="detail-value" id="detail-source">--</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="detail-label">Follow-Up Date</div>
+                    <div class="detail-value" id="detail-followup">--</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="detail-label">Tags</div>
+                    <div class="d-flex flex-wrap gap-1 mt-1" id="detail-tags-list">
+                      <!-- Rendered dynamically -->
+                    </div>
+                  </div>
+                </div>
+
+                <div class="border-top pt-3 mt-3 d-flex align-items-center justify-content-between text-secondary" style="font-size:11px;">
+                  <span>Created: <span id="detail-created-date">--</span></span>
+                  <span>Updated: <span id="detail-updated-date">--</span></span>
+                </div>
+              </div>
+
+              <!-- Assigned representative details -->
+              <div class="card-premium p-4 animate-fade-in delay-2">
+                <h5 class="fw-bold mb-3" style="font-family:'Syne'">Assigned Representative</h5>
+                
+                <div class="d-flex align-items-center gap-3">
+                  <div class="avatar-circle" id="assignee-avatar" style="width:52px; height:52px; font-size:18px; background:var(--color-accent); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; border-radius:50%">
+                    --
+                  </div>
+                  <div>
+                    <h6 class="fw-bold m-0 text-dark" id="assignee-name">Loading Representative...</h6>
+                    <span class="text-secondary d-block mt-1" style="font-size: 12px;" id="assignee-dept">--</span>
+                    <span class="text-secondary d-block" style="font-size: 12px;" id="assignee-phone">--</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Column: Notes & Activity Trails -->
+          <div class="col-lg-7">
+            <div class="d-flex flex-column gap-4">
+              
+              <!-- Notes thread management -->
+              <div class="card-premium p-4 animate-fade-in delay-2">
+                <h5 class="fw-bold mb-4" style="font-family:'Syne'">Threaded Client Comments</h5>
+                
+                <!-- Add Comment Form -->
+                <form id="form-add-note" class="mb-4">
+                  <div class="mb-3">
+                    <textarea class="form-control input-premium w-100" id="input-note-text" rows="3" placeholder="Write a note or comment on client interaction..." required style="resize: none;"></textarea>
+                  </div>
+                  <div class="text-end">
+                    <button type="submit" class="btn-pill-primary btn-premium-press px-4" id="btn-add-note-submit">
+                      <i class="fa-regular fa-paper-plane me-1"></i> Add Comment
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Comments Thread List -->
+                <div class="notes-list" id="notes-thread-container">
+                  <!-- Appended via scripts -->
+                  <div class="text-center p-4 text-secondary">Loading comments history...</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+      
+    </div>
+    
+  </div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+  <!-- Custom scripts -->
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Initialize layout templates
+      await loadComponents();
+      
+      const urlParams = new URLSearchParams(window.location.search);
+      const leadId = urlParams.get('id');
+      
+      if (!leadId) {
+        Toast.error('No lead identifier selected. Redirecting to table list...');
+        setTimeout(() => window.location.href = '/pages/leads.html', 1500);
+        return;
+      }
+
+      // Initial loading
+      await loadLeadDetails(leadId);
+
+      // Wire note adding submit
+      const addNoteForm = document.getElementById('form-add-note');
+      if (addNoteForm) {
+        addNoteForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          
+          const textInput = document.getElementById('input-note-text');
+          const submitBtn = document.getElementById('btn-add-note-submit');
+
+          if (!textInput.value.trim()) return;
+
+          try {
+            Loader.btnSubmitLoading(submitBtn, true, 'Add Comment');
+            
+            const payload = {
+              text: textInput.value.trim()
+            };
+
+            await api.post(`/leads/${leadId}/notes`, payload);
+            Toast.success('Comment appended to timeline!');
+            
+            textInput.value = '';
+            // Reload details to show the new note
+            await loadLeadDetails(leadId);
+          } catch (err) {
+            Toast.error(err.message || 'Failed to submit comment note.');
+          } finally {
+            Loader.btnSubmitLoading(submitBtn, false, 'Add Comment');
+          }
+        });
+      }
+    });
+
+    /**
+     * Fetches details and updates components
+     */
+    async function loadLeadDetails(leadId) {
+      Loader.show();
+      try {
+        const res = await api.get(`/leads/${leadId}`);
+        const lead = res.data;
+
+        // 1. Populate Core Information Card
+        document.getElementById('detail-name').textContent = lead.name;
+        document.getElementById('detail-company-sub').textContent = lead.company || 'Private Contact';
+        
+        // Status Badge Dot setup
+        const statusBadge = document.getElementById('detail-status-badge');
+        statusBadge.className = `badge-status badge-status-${lead.status.toLowerCase()}`;
+        statusBadge.textContent = lead.status;
+        
+        document.getElementById('detail-email').textContent = lead.email;
+        document.getElementById('detail-phone').textContent = lead.phone || '—';
+        
+        const websiteEl = document.getElementById('detail-website');
+        if (lead.website) {
+          websiteEl.textContent = lead.website;
+          websiteEl.setAttribute('href', lead.website);
+        } else {
+          websiteEl.textContent = '—';
+          websiteEl.removeAttribute('href');
+        }
+
+        document.getElementById('detail-value').textContent = Formatter.currency(lead.value);
+        document.getElementById('detail-priority-slot').innerHTML = `<span class="badge-priority badge-priority-${lead.priority.toLowerCase()}">${lead.priority}</span>`;
+        document.getElementById('detail-source').textContent = lead.source || '—';
+        document.getElementById('detail-followup').textContent = lead.followUpDate ? Formatter.date(lead.followUpDate) : 'No follow-up set';
+        
+        // Tags rendering
+        const tagsContainer = document.getElementById('detail-tags-list');
+        tagsContainer.innerHTML = '';
+        if (lead.tags && lead.tags.length > 0) {
+          lead.tags.forEach((t) => {
+            const badge = document.createElement('span');
+            badge.className = 'badge bg-secondary-subtle text-secondary py-1 px-2 fw-semibold';
+            badge.style.fontSize = '10px';
+            badge.style.borderRadius = '4px';
+            badge.textContent = t;
+            tagsContainer.appendChild(badge);
+          });
+        } else {
+          tagsContainer.innerHTML = '<span class="text-secondary" style="font-size: 13px;">No tags assigned.</span>';
+        }
+
+        document.getElementById('detail-created-date').textContent = Formatter.date(lead.createdAt);
+        document.getElementById('detail-updated-date').textContent = Formatter.date(lead.updatedAt);
+
+        // 2. Populate Representative Card
+        const assignee = lead.assignedTo;
+        const assigneeName = document.getElementById('assignee-name');
+        const assigneeDept = document.getElementById('assignee-dept');
+        const assigneePhone = document.getElementById('assignee-phone');
+        const assigneeAvatar = document.getElementById('assignee-avatar');
+
+        if (assignee) {
+          assigneeName.textContent = assignee.name;
+          assigneeDept.textContent = `${assignee.department || 'General Sales'} Department`;
+          assigneePhone.textContent = assignee.phone || 'No phone number provided';
+          
+          if (assignee.avatar) {
+            assigneeAvatar.innerHTML = `<img src="${assignee.avatar}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+          } else {
+            assigneeAvatar.textContent = Formatter.initials(assignee.name);
+          }
+        } else {
+          assigneeName.textContent = 'Unassigned Lead';
+          assigneeDept.textContent = 'Pipeline open for administrative claims';
+          assigneePhone.textContent = '—';
+          assigneeAvatar.textContent = '--';
+          assigneeAvatar.className = 'avatar-circle bg-secondary text-white';
+        }
+
+        // 3. Populate Notes Thread
+        renderNotesThread(lead.notes);
+
+      } catch (err) {
+        Toast.error('Lead records not found or restricted.');
+        console.error(err);
+      } finally {
+        Loader.hide();
+      }
+    }
+
+    /**
+     * Renders Notes Thread List
+     */
+    function renderNotesThread(notes) {
+      const container = document.getElementById('notes-thread-container');
+      if (!container) return;
+
+      if (!notes || notes.length === 0) {
+        container.innerHTML = `<div class="p-5 text-center text-secondary">No notes written for this client yet. Start the thread above!</div>`;
+        return;
+      }
+
+      // Sort notes chronologically (newest at bottom or top, standard is newest at top)
+      const sortedNotes = [...notes].sort((a, b) => new Date(b.addedAt) - new Date(a.addedAt));
+
+      container.innerHTML = sortedNotes
+        .map((note) => {
+          const initials = Formatter.initials(note.addedBy?.name || 'User');
+          const time = Formatter.dateTime(note.addedAt);
+          
+          let avatar = `<div class="avatar-circle" style="width:32px; height:32px; font-size: 11px; background: var(--color-accent); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; border-radius:50%">${initials}</div>`;
+          if (note.addedBy && note.addedBy.avatar) {
+            avatar = `<img src="${note.addedBy.avatar}" alt="Avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">`;
+          }
+
+          return `
+            <div class="note-item">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  ${avatar}
+                  <strong class="text-dark" style="font-size: 13px;">${note.addedBy ? note.addedBy.name : 'Unknown User'}</strong>
+                </div>
+                <span class="text-secondary" style="font-size: 11px;"><i class="fa-regular fa-clock me-1"></i> ${time}</span>
+              </div>
+              <p class="m-0 text-secondary" style="font-size: 13px; line-height: 1.5; white-space: pre-line; word-break: break-word;">${note.text}</p>
+            </div>
+          `;
+        })
+        .join('');
+    }
+  </script>
+</body>
+</html>

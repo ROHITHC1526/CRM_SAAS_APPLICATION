@@ -1,0 +1,48 @@
+<button class="btn-icon-tertiary me-3" id="sidebar-toggle" title="Toggle Sidebar">
+  <i class="fa-solid fa-bars-staggered"></i>
+</button>
+
+<h4 class="m-0 page-title-header" id="navbar-page-title" style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px;">
+  Dashboard
+</h4>
+
+<div class="ms-auto d-flex align-items-center gap-3">
+  <!-- Notification Badge -->
+  <div class="dropdown">
+    <button class="btn-icon-tertiary position-relative" data-bs-toggle="dropdown" aria-expanded="false" id="btn-notifications">
+      <i class="fa-regular fa-bell"></i>
+      <span class="position-absolute top-1 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+        <span class="visually-hidden">New alerts</span>
+      </span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end card-premium p-2 border-0 shadow-lg" style="width: 280px;">
+      <li class="dropdown-header text-uppercase font-weight-bold" style="font-size: 11px;">Notifications</li>
+      <li><hr class="dropdown-divider"></li>
+      <li class="p-2 text-center text-secondary" style="font-size: 13px;">No new alerts. You're all caught up!</li>
+    </ul>
+  </div>
+
+  <div class="border-start h-25" style="border-color: var(--color-border); width: 1px;"></div>
+
+  <!-- User quick dropdown -->
+  <div class="dropdown">
+    <a href="#" class="d-flex align-items-center text-decoration-none text-dark gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+      <div class="avatar-circle" id="navbar-avatar" style="width: 36px; height: 36px; font-size: 12px; background: var(--color-accent); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; border-radius: 50%;">
+        --
+      </div>
+      <i class="fa-solid fa-chevron-down text-secondary" style="font-size: 10px;"></i>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end card-premium border-0 p-2 shadow-lg" style="min-width: 180px;">
+      <li>
+        <a class="dropdown-item py-2 px-3 rounded" href="/pages/profile.html" style="font-size: 13px; font-weight: 500;">
+          <i class="fa-solid fa-circle-user me-2 text-secondary"></i> My Profile
+        </a>
+      </li>
+      <li>
+        <a class="dropdown-item py-2 px-3 rounded text-danger" href="#" id="navbar-logout" style="font-size: 13px; font-weight: 500;">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Log Out
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

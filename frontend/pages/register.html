@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Free Account — Aether CRM</title>
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/auth.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+</head>
+<body>
+
+  <!-- Full split-screen wrapper -->
+  <div class="auth-split-container">
+
+    <!-- Back to Home arrow -->
+    <a href="/pages/index.html" class="back-home-arrow" title="Back to Home">
+      <i class="fa-solid fa-arrow-left"></i>
+    </a>
+    
+    <!-- Left panel: Brand illustrations -->
+    <div class="auth-branding-panel">
+      <a href="/pages/index.html" class="auth-brand-logo text-decoration-none">
+        <i class="fa-solid fa-cube"></i>
+        <h2>AETHER CRM</h2>
+      </a>
+      
+      <div class="auth-hero-message">
+        <h1>Sleek. Fast. Secure.<br>Join the future of pipeline tracking.</h1>
+        <p>Establish a secure sales base. The first profile registered in this setup automatically unlocks the top level **Admin Console** role commands.</p>
+      </div>
+      
+      <div class="auth-branding-footer">
+        &copy; 2026 Aether CRM. Portfolio design powered by Node + Mongoose.
+      </div>
+    </div>
+    
+    <!-- Right panel: Interactive register forms -->
+    <div class="auth-form-panel">
+      <div class="auth-form-card animate-fade-in delay-1" style="max-width: 440px;">
+        
+        <div class="auth-header">
+          <h2>Create Account</h2>
+          <p>Register details below to activate your account workspace.</p>
+        </div>
+        
+        <!-- Registration Form -->
+        <form id="form-register" novalidate>
+          <div class="form-floating-custom">
+            <input type="text" id="register-name" placeholder=" " required autocomplete="name">
+            <label for="register-name">Full Name</label>
+          </div>
+          
+          <div class="form-floating-custom">
+            <input type="email" id="register-email" placeholder=" " required autocomplete="email">
+            <label for="register-email">Email Address</label>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="form-floating-custom">
+                <input type="text" id="register-phone" placeholder=" " autocomplete="tel">
+                <label for="register-phone">Phone Number</label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-floating-custom">
+                <input type="text" id="register-dept" placeholder=" " autocomplete="organization">
+                <label for="register-dept">Department</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-floating-custom">
+            <input type="password" id="register-password" placeholder=" " required autocomplete="new-password">
+            <label for="register-password">Create Password</label>
+            <button type="button" class="form-input-action" id="btn-toggle-password" title="Show Password">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+
+          <!-- Real-Time Password Strength Meter -->
+          <div class="password-strength-container d-none" id="strength-container">
+            <div class="password-strength-bar">
+              <div class="password-strength-fill" id="strength-bar-fill"></div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="password-strength-text" id="strength-text">Password Strength</span>
+              <span id="strength-indicator" style="font-size: 11px; font-weight: 700;"></span>
+            </div>
+          </div>
+
+          <div class="form-floating-custom">
+            <input type="password" id="register-confirm-password" placeholder=" " required autocomplete="new-password">
+            <label for="register-confirm-password">Confirm Password</label>
+          </div>
+          
+          <button type="submit" class="btn-pill-primary w-100 py-3 mt-2" id="btn-register-submit">
+            Create Free Account
+          </button>
+        </form>
+        
+        <p class="text-center text-secondary m-0" style="font-size: 13px;">
+          Already have an account? 
+          <a href="/pages/login.html" class="text-primary font-weight-bold text-decoration-none">Sign In instead</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Shared API, Utilities and controllers integration scripts -->
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

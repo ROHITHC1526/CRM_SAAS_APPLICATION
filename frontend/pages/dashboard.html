@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Overview — Aether CRM</title>
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+</head>
+<body>
+
+  <!-- Full Application Wrapper -->
+  <div class="app-container">
+    
+    <!-- Sidebar Placeholder Container -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Content Wrapper Sibling -->
+    <div class="content-wrapper">
+      
+      <!-- Top Navbar Placeholder -->
+      <div id="navbar-container"></div>
+      
+      <!-- Main Page Content View -->
+      <main class="page-content">
+        
+        <!-- Header Controls Row -->
+        <div class="d-flex align-items-center justify-content-between mb-4 animate-fade-in delay-1">
+          <div>
+            <h2 class="fw-bold" style="letter-spacing: -0.02em;">Welcome Back!</h2>
+            <p class="text-secondary m-0">Here is your sales pipeline status for today.</p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn-ghost-secondary btn-premium-press" id="btn-dashboard-refresh">
+              <i class="fa-solid fa-rotate me-2"></i> Refresh
+            </button>
+            <a href="/pages/leads.html" class="btn-pill-primary btn-premium-press text-decoration-none d-none d-sm-block">
+              <i class="fa-solid fa-plus me-2"></i> Add Lead
+            </a>
+          </div>
+        </div>
+
+        <!-- Metric KPI Analytical Cards (Staggered Loader) -->
+        <div class="kpi-grid">
+          
+          <div class="card-premium kpi-card animate-fade-in delay-1">
+            <div class="kpi-info">
+              <p>Total Leads</p>
+              <h3 id="stat-total-leads">--</h3>
+            </div>
+            <div class="kpi-icon-box kpi-icon-blue"><i class="fa-solid fa-user-group"></i></div>
+          </div>
+          
+          <div class="card-premium kpi-card animate-fade-in delay-2">
+            <div class="kpi-info">
+              <p>Converted</p>
+              <h3 id="stat-converted-leads">--</h3>
+            </div>
+            <div class="kpi-icon-box kpi-icon-green"><i class="fa-solid fa-circle-check"></i></div>
+          </div>
+          
+          <div class="card-premium kpi-card animate-fade-in delay-3">
+            <div class="kpi-info">
+              <p>Pending</p>
+              <h3 id="stat-pending-leads">--</h3>
+            </div>
+            <div class="kpi-icon-box kpi-icon-orange"><i class="fa-solid fa-spinner"></i></div>
+          </div>
+
+          <div class="card-premium kpi-card animate-fade-in delay-4">
+            <div class="kpi-info">
+              <p>Team Users</p>
+              <h3 id="stat-total-users">--</h3>
+            </div>
+            <div class="kpi-icon-box kpi-icon-purple"><i class="fa-solid fa-shield-halved"></i></div>
+          </div>
+
+          <div class="card-premium kpi-card animate-fade-in delay-5">
+            <div class="kpi-info">
+              <p>Revenue (INR)</p>
+              <h3 id="stat-revenue" style="font-size: 20px;">--</h3>
+            </div>
+            <div class="kpi-icon-box kpi-icon-teal"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          </div>
+
+          <div class="card-premium kpi-card animate-fade-in delay-6">
+            <div class="kpi-info">
+              <p>Conv. Rate</p>
+              <h3 id="stat-conversion-rate">--</h3>
+            </div>
+            <div class="kpi-icon-box kpi-icon-red"><i class="fa-solid fa-chart-line"></i></div>
+          </div>
+
+        </div>
+
+        <!-- Charts Dashboard Grid -->
+        <div class="charts-grid">
+          
+          <!-- Doughnut leads status -->
+          <div class="card-premium chart-wrapper animate-fade-in delay-2">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-chart-pie text-secondary me-2"></i>Leads Status Distribution</h5>
+            <div class="chart-container">
+              <canvas id="chart-leads-status"></canvas>
+            </div>
+          </div>
+          
+          <!-- Bar leads volumes -->
+          <div class="card-premium chart-wrapper animate-fade-in delay-3">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-chart-column text-secondary me-2"></i>Leads Volume (Last 12 Months)</h5>
+            <div class="chart-container">
+              <canvas id="chart-leads-month"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Row: Recent Activity & Quick Actions -->
+        <div class="row g-4 mb-4">
+          <!-- Recent Activity Feed (10 actions) -->
+          <div class="col-lg-8">
+            <div class="card-premium p-4 animate-fade-in delay-4" style="min-height: 380px;">
+              <h5 class="fw-bold mb-3 d-flex align-items-center justify-content-between">
+                <span><i class="fa-solid fa-bolt text-secondary me-2"></i>Audit History Feed</span>
+                <span class="badge bg-secondary-subtle text-secondary" style="font-size: 11px; border-radius: 50px;">Live Feed</span>
+              </h5>
+              <div class="activity-feed" id="dashboard-activity-feed">
+                <!-- Appended via dashboard.js -->
+                <div class="p-4 text-center text-secondary">Loading activity feed logs...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Menu -->
+          <div class="col-lg-4">
+            <div class="card-premium p-4 animate-fade-in delay-5" style="min-height: 380px;">
+              <h5 class="fw-bold mb-4"><i class="fa-solid fa-compass text-secondary me-2"></i>Quick Actions Dashboard</h5>
+              
+              <div class="d-flex flex-column gap-3">
+                <a href="/pages/leads.html?openModal=true" class="d-flex align-items-center gap-3 p-3 rounded text-decoration-none card-premium bg-light" style="border-style: dashed;">
+                  <div class="kpi-icon-box kpi-icon-blue" style="width:40px; height:40px;"><i class="fa-solid fa-plus"></i></div>
+                  <div class="text-start">
+                    <h6 class="m-0 fw-bold text-dark">Add Client Lead</h6>
+                    <span class="text-secondary" style="font-size: 11px;">Register a new contact pipeline</span>
+                  </div>
+                </a>
+
+                <a href="/pages/leads.html" class="d-flex align-items-center gap-3 p-3 rounded text-decoration-none card-premium bg-light" style="border-style: dashed;">
+                  <div class="kpi-icon-box kpi-icon-teal" style="width:40px; height:40px;"><i class="fa-solid fa-magnifying-glass"></i></div>
+                  <div class="text-start">
+                    <h6 class="m-0 fw-bold text-dark">Search Lead Database</h6>
+                    <span class="text-secondary" style="font-size: 11px;">Filter and manage client cards</span>
+                  </div>
+                </a>
+
+                <button class="d-flex align-items-center gap-3 p-3 rounded text-start w-100 border-0 card-premium bg-light" style="border-style: dashed;" id="quick-action-export-csv">
+                  <div class="kpi-icon-box kpi-icon-green" style="width:40px; height:40px;"><i class="fa-solid fa-file-csv"></i></div>
+                  <div>
+                    <h6 class="m-0 fw-bold text-dark">Export CSV Database</h6>
+                    <span class="text-secondary" style="font-size: 11px;">Download spreadsheet records</span>
+                  </div>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </main>
+      
+    </div>
+    
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+  <!-- Custom scripts -->
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

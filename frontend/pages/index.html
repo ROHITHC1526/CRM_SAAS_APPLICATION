@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether CRM — Client Leads & Sales Pipelines SaaS</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Aether CRM is a high-performance, portfolio-level client lead management platform designed for modern scaling sales teams. Track pipelines, analyze conversions, and close deals.">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+
+  <style>
+    .hero-section {
+      padding: 8rem 0 6rem 0;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.05) 0%, rgba(0, 0, 0, 0) 50%);
+    }
+
+    .hero-headline {
+      font-size: 56px;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-headline {
+        font-size: 38px;
+      }
+    }
+
+    .mockup-container {
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      box-shadow: 0 30px 60px -15px rgba(13, 15, 18, 0.12);
+      overflow: hidden;
+      background-color: var(--color-sidebar);
+      padding: 6px;
+      margin-top: 3rem;
+      transform: perspective(800px) rotateX(5deg);
+      transition: var(--transition-slow);
+    }
+
+    .mockup-container:hover {
+      transform: perspective(800px) rotateX(0deg) translateY(-8px);
+    }
+
+    .feature-card {
+      padding: 2rem;
+      height: 100%;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--color-accent);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: rgba(37, 99, 235, 0.08);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-card {
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      background-color: var(--color-surface);
+      transition: var(--transition);
+    }
+
+    .pricing-card.premium-tier {
+      background-color: var(--color-sidebar);
+      color: #FFFFFF;
+      border-color: var(--color-accent);
+      transform: scale(1.05);
+      box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.2);
+    }
+
+    .pricing-card.premium-tier h3,
+    .pricing-card.premium-tier h2,
+    .pricing-card.premium-tier .price-number {
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 992px) {
+      .pricing-card.premium-tier {
+        transform: scale(1);
+        margin: 2rem 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky Header Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid d-flex align-items-center justify-content-between p-0">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-dark font-weight-bold" href="#"
+        style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px;">
+        <i class="fa-solid fa-cube text-primary"></i> AETHER CRM
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#landingNavbar"
+        aria-controls="landingNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="landingNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 gap-lg-4" style="font-weight: 600; font-size: 14px;">
+          <li class="nav-item"><a class="nav-link text-dark" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="#mockup">Dashboard Preview</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="#pricing">Pricing</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3" id="auth-nav-buttons">
+          <a href="/pages/login.html" class="btn-ghost-secondary text-decoration-none text-center"
+            style="padding: 0.5rem 1.5rem;">Sign In</a>
+          <a href="/pages/register.html" class="btn-pill-primary text-decoration-none text-center"
+            style="padding: 0.5rem 1.5rem;">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <span class="badge-status badge-status-new mb-3 animate-fade-in delay-1">Introducing Aether CRM v1.0</span>
+          <h1 class="hero-headline animate-fade-in delay-2">
+            Accelerate your sales flow.<br>Keep pipelines crystal clean.
+          </h1>
+          <p class="text-secondary fs-5 mb-4 mx-auto animate-fade-in delay-3" style="max-width: 600px;">
+            A sleek, lightning-fast lead management platform built for modern sales agents. Organize client histories,
+            analyze conversion trends, and close deals effortlessly.
+          </p>
+          <div class="d-flex justify-content-center gap-3 animate-fade-in delay-4">
+            <a href="/pages/register.html" class="btn-pill-primary text-decoration-none">Start Free Trial</a>
+            <a href="#features" class="btn-ghost-secondary text-decoration-none">Explore Features</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vector Mockup Section -->
+      <div class="row justify-content-center" id="mockup">
+        <div class="col-lg-10 col-xl-9 animate-fade-in delay-5">
+          <div class="mockup-container">
+            <div class="d-flex align-items-center gap-2 p-2 px-3 border-bottom border-secondary-subtle"
+              style="background-color: rgba(255,255,255,0.02)">
+              <span
+                style="width:10px; height:10px; border-radius:50%; background-color:#ff5f56; display:inline-block"></span>
+              <span
+                style="width:10px; height:10px; border-radius:50%; background-color:#ffbd2e; display:inline-block"></span>
+              <span
+                style="width:10px; height:10px; border-radius:50%; background-color:#27c93f; display:inline-block"></span>
+              <span class="text-secondary mx-auto"
+                style="font-size:11px; font-family:'JetBrains Mono'">aether-crm.io/pages/dashboard.html</span>
+            </div>
+            <!-- Dynamic Vector UI Representation -->
+            <div class="p-4" style="background-color: #0D0F12;">
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <div class="p-3 rounded text-start" style="background-color:#1E293B; border:1px solid #334155;">
+                    <div class="text-secondary" style="font-size:10px; font-weight:700;">TOTAL LEADS</div>
+                    <h3 class="m-0 text-white mt-1">2,480</h3>
+                    <div style="font-size:10px; color:#10B981" class="mt-1"><i class="fa-solid fa-arrow-trend-up"></i>
+                      +12% this week</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="p-3 rounded text-start" style="background-color:#1E293B; border:1px solid #334155;">
+                    <div class="text-secondary" style="font-size:10px; font-weight:700;">REVENUE VALUE</div>
+                    <h3 class="m-0 text-white mt-1">₹45,82,000</h3>
+                    <div style="font-size:10px; color:#10B981" class="mt-1"><i class="fa-solid fa-arrow-trend-up"></i>
+                      +8.4% last month</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="p-3 rounded text-start" style="background-color:#1E293B; border:1px solid #334155;">
+                    <div class="text-secondary" style="font-size:10px; font-weight:700;">CONVERSION RATE</div>
+                    <h3 class="m-0 text-white mt-1">24.5%</h3>
+                    <div style="font-size:10px; color:#3B82F6" class="mt-1"><i class="fa-solid fa-check-double"></i>
+                      Industry Leading</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="p-3 rounded text-start" style="background-color:#1E293B; border:1px solid #334155;">
+                    <div class="text-secondary" style="font-size:10px; font-weight:700;">ACTIVE AGENTS</div>
+                    <h3 class="m-0 text-white mt-1">36</h3>
+                    <div style="font-size:10px; color:#6B7280" class="mt-1">All accounts active</div>
+                  </div>
+                </div>
+              </div>
+              <div class="row mt-3 g-3">
+                <div class="col-md-8">
+                  <div class="p-3 rounded text-start"
+                    style="background-color:#1E293B; border:1px solid #334155; height: 160px;">
+                    <div class="text-white mb-2" style="font-size:12px; font-weight:700;">Sales Pipeline Overview</div>
+                    <div class="d-flex align-items-end justify-content-between h-75 pt-3">
+                      <div style="width: 12%; height: 40%; background: #2563EB; border-radius: 4px"></div>
+                      <div style="width: 12%; height: 60%; background: #2563EB; border-radius: 4px"></div>
+                      <div style="width: 12%; height: 50%; background: #2563EB; border-radius: 4px"></div>
+                      <div style="width: 12%; height: 80%; background: #2563EB; border-radius: 4px"></div>
+                      <div style="width: 12%; height: 95%; background: var(--color-success); border-radius: 4px"></div>
+                      <div style="width: 12%; height: 75%; background: #2563EB; border-radius: 4px"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="p-3 rounded text-start"
+                    style="background-color:#1E293B; border:1px solid #334155; height: 160px;">
+                    <div class="text-white mb-2" style="font-size:12px; font-weight:700;">Leads Distribution</div>
+                    <div class="d-flex flex-column gap-2 mt-3">
+                      <div class="d-flex align-items-center justify-content-between text-secondary"
+                        style="font-size:10px;">
+                        <span>Website</span>
+                        <div class="w-50 mx-2" style="height:6px; background:#475569; border-radius:3px;">
+                          <div class="h-100" style="width:65%; background:#2563EB; border-radius:3px;"></div>
+                        </div><span>65%</span>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-between text-secondary"
+                        style="font-size:10px;">
+                        <span>Referral</span>
+                        <div class="w-50 mx-2" style="height:6px; background:#475569; border-radius:3px;">
+                          <div class="h-100" style="width:20%; background:#16A34A; border-radius:3px;"></div>
+                        </div><span>20%</span>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-between text-secondary"
+                        style="font-size:10px;">
+                        <span>Other</span>
+                        <div class="w-50 mx-2" style="height:6px; background:#475569; border-radius:3px;">
+                          <div class="h-100" style="width:15%; background:#D97706; border-radius:3px;"></div>
+                        </div><span>15%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="py-5" id="features">
+    <div class="container py-4">
+      <div class="row text-center mb-5 justify-content-center">
+        <div class="col-lg-6">
+          <h2 class="fs-1 font-weight-bold" style="letter-spacing: -0.03em;">Engineered for high performance.</h2>
+          <p class="text-secondary mt-2">Everything you need to scale workflows, secure databases, and boost conversion
+            statistics.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h4 class="mb-3">Role-Based Security</h4>
+            <p class="text-secondary" style="font-size:13px; line-height:1.6">Isolate client access boundaries between
+              standard users and administration roles automatically with encrypted token storage.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-chart-column"></i></div>
+            <h4 class="mb-3">Real-Time Charting</h4>
+            <p class="text-secondary" style="font-size:13px; line-height:1.6">Analyze leads by status volumes, monthly
+              funnels, and marketing campaign sources instantly on fully animated Chart.js widgets.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+            <h4 class="mb-3">CSV Leads Exporter</h4>
+            <p class="text-secondary" style="font-size:13px; line-height:1.6">Export complete lead databases in RFC 4180
+              standard spreadsheet formats with a single click, respecting active search filters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Tiers -->
+  <section class="py-5 bg-light" id="pricing">
+    <div class="container py-4">
+      <div class="row text-center mb-5 justify-content-center">
+        <div class="col-lg-6">
+          <h2 class="fs-1 font-weight-bold" style="letter-spacing: -0.03em;">Simple, transparent pricing.</h2>
+          <p class="text-secondary mt-2">Pick the tier that fits your sales team. No hidden charges.</p>
+        </div>
+      </div>
+      <div class="row g-4 align-items-center justify-content-center">
+        <div class="col-md-5 col-lg-4">
+          <div class="pricing-card">
+            <h3 class="mb-2" style="font-size: 20px;">Startup Plan</h3>
+            <p class="text-secondary" style="font-size:13px;">Perfect for individual sales agents starting out.</p>
+            <div class="my-4">
+              <span class="price-number fs-1 fw-bold text-dark">₹0</span>
+              <span class="text-secondary">/ forever</span>
+            </div>
+            <hr class="my-4">
+            <ul class="list-unstyled d-flex flex-column gap-3 text-secondary mb-4" style="font-size:13px;">
+              <li><i class="fa-solid fa-circle-check text-primary me-2"></i> Up to 50 Lead Cards</li>
+              <li><i class="fa-solid fa-circle-check text-primary me-2"></i> Simple Dashboard overview</li>
+              <li><i class="fa-solid fa-circle-check text-primary me-2"></i> Standard Note addition threads</li>
+              <li><i class="fa-solid fa-circle-check text-primary me-2"></i> Standard Email notifications</li>
+            </ul>
+            <a href="/pages/register.html"
+              class="btn-ghost-secondary w-100 text-decoration-none text-center mt-2 d-block">Get Started</a>
+          </div>
+        </div>
+
+        <div class="col-md-5 col-lg-4">
+          <div class="pricing-card premium-tier">
+            <h3 class="mb-2" style="font-size: 20px;">Enterprise SaaS</h3>
+            <p class="text-secondary" style="font-size:13px;">Built for scaling companies and teams.</p>
+            <div class="my-4">
+              <span class="price-number fs-1 fw-bold">₹1,999</span>
+              <span class="text-secondary">/ user / mo</span>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1)">
+            <ul class="list-unstyled d-flex flex-column gap-3 text-secondary mb-4" style="font-size:13px;">
+              <li class="text-white"><i class="fa-solid fa-circle-check text-primary me-2"></i> Unlimited Leads &
+                Companies</li>
+              <li class="text-white"><i class="fa-solid fa-circle-check text-primary me-2"></i> Multi-user Role
+                Isolation</li>
+              <li class="text-white"><i class="fa-solid fa-circle-check text-primary me-2"></i> Interactive Aggregated
+                Charts</li>
+              <li class="text-white"><i class="fa-solid fa-circle-check text-primary me-2"></i> Admin Activity Log
+                Auditing</li>
+              <li class="text-white"><i class="fa-solid fa-circle-check text-primary me-2"></i> Infinite CSV Database
+                Exports</li>
+            </ul>
+            <a href="/pages/register.html"
+              class="btn-pill-primary w-100 text-decoration-none text-center mt-2 d-block">Start 14-day Free Trial</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-5" style="border-top: 1px solid var(--color-border)">
+    <div class="container text-center text-md-start">
+      <div class="row align-items-center justify-content-between g-4">
+        <div class="col-md-4">
+          <h5 class="mb-3" style="font-family: 'Syne', sans-serif;"><i class="fa-solid fa-cube text-primary"></i> AETHER
+            CRM</h5>
+          <p class="text-secondary" style="font-size: 13px; max-width: 320px;">Portfolio-level client leads management
+            system crafted using Node, Express, Mongoose, and Vanilla ES6+ JS.</p>
+        </div>
+        <div class="col-md-6 text-md-end text-secondary" style="font-size: 12px;">
+          <p class="m-0">&copy; 2026 Aether CRM SaaS. All rights reserved.Build bt Rohith</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <script>
+    // Proactively audit user token; if exists, swap "Get Started" buttons to "Enter Dashboard"
+    document.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('crm_token');
+      if (token) {
+        const btnsContainer = document.getElementById('auth-nav-buttons');
+        if (btnsContainer) {
+          btnsContainer.innerHTML = `
+            <a href="/pages/dashboard.html" class="btn-pill-primary text-decoration-none text-center" style="padding: 0.5rem 1.5rem;">
+              <i class="fa-solid fa-gauge-high me-2"></i> Go to Dashboard
+            </a>
+          `;
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

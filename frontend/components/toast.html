@@ -1,0 +1,93 @@
+<!-- Toast Stack Notification Container -->
+<div id="toast-container" class="position-fixed bottom-0 end-0 p-4" style="z-index: 1080; display: flex; flex-direction: column; gap: 12px;">
+  <!-- Toasts will be dynamically appended here via Toast.show() in utils.js -->
+</div>
+
+<!-- Custom CSS integration for stacking and animation overrides -->
+<style>
+  .toast-premium {
+    min-width: 320px;
+    max-width: 380px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border);
+    border-left: 5px solid var(--color-accent);
+    border-radius: 8px;
+    box-shadow: var(--shadow-toast);
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: all 0.3s ease;
+  }
+
+  .toast-premium.success { border-left-color: var(--color-success); }
+  .toast-premium.error { border-left-color: var(--color-danger); }
+  .toast-premium.warning { border-left-color: var(--color-warning); }
+  .toast-premium.info { border-left-color: var(--color-info); }
+
+  .toast-premium-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  .success .toast-premium-icon { color: var(--color-success); }
+  .error .toast-premium-icon { color: var(--color-danger); }
+  .warning .toast-premium-icon { color: var(--color-warning); }
+  .info .toast-premium-icon { color: var(--color-info); }
+
+  .toast-premium-content {
+    flex-grow: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .toast-premium-close {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: var(--transition);
+  }
+
+  .toast-premium-close:hover {
+    color: var(--color-text-primary);
+  }
+
+  /* Shrinking progress bar indicating active lifespan */
+  .toast-premium-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background-color: var(--color-accent);
+    width: 100%;
+    animation: toastProgress 3s linear forwards;
+  }
+  .success .toast-premium-progress { background-color: var(--color-success); }
+  .error .toast-premium-progress { background-color: var(--color-danger); }
+  .warning .toast-premium-progress { background-color: var(--color-warning); }
+  .info .toast-premium-progress { background-color: var(--color-info); }
+
+  @keyframes toastSlideIn {
+    from {
+      opacity: 0;
+      transform: translateX(50px) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) translateY(0);
+    }
+  }
+
+  @keyframes toastProgress {
+    to { width: 0%; }
+  }
+</style>

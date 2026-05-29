@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — Aether CRM</title>
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  
+  <style>
+    .avatar-uploader-box {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto 1.5rem auto;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    
+    .avatar-uploader-box:hover {
+      border-color: var(--color-accent);
+      filter: brightness(0.9);
+    }
+    
+    .avatar-uploader-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 35px;
+      background: rgba(13, 15, 18, 0.7);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full Application Wrapper -->
+  <div class="app-container">
+    
+    <!-- Sidebar Placeholder Container -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Content Wrapper Sibling -->
+    <div class="content-wrapper">
+      
+      <!-- Top Navbar Placeholder -->
+      <div id="navbar-container"></div>
+      
+      <!-- Main Page Content View -->
+      <main class="page-content">
+        
+        <!-- Main profile column grids -->
+        <div class="row g-4 justify-content-center">
+          
+          <!-- Left Column: Avatar & Representative stats -->
+          <div class="col-lg-4">
+            <div class="d-flex flex-column gap-4">
+              
+              <!-- Avatar Card panel -->
+              <div class="card-premium p-4 text-center animate-fade-in delay-1">
+                <h5 class="fw-bold mb-4 text-start" style="font-family:'Syne'">Representative Photo</h5>
+                
+                <!-- Interactive photo trigger -->
+                <div class="avatar-uploader-box" id="avatar-preview-box">
+                  <span id="avatar-preview-text">--</span>
+                  <div class="avatar-uploader-overlay">
+                    <i class="fa-solid fa-camera me-1"></i> Edit
+                  </div>
+                </div>
+                
+                <!-- Hidden native file input -->
+                <input type="file" id="input-avatar-file" class="d-none" accept="image/*">
+                
+                <h5 class="fw-bold m-0 text-dark" id="profile-card-name">Loading...</h5>
+                <span class="badge bg-secondary-subtle text-secondary py-1 px-2 border mt-2" id="profile-card-role" style="font-size:11px; border-radius:4px; text-transform:uppercase;">USER</span>
+                
+                <hr class="my-4">
+                
+                <!-- Summary tallies -->
+                <div class="row g-2">
+                  <div class="col-6 border-end">
+                    <div class="text-secondary" style="font-size: 10px; font-weight:700; text-transform:uppercase;">Leads Claimed</div>
+                    <h3 class="fw-bold mt-1 text-dark m-0" id="profile-stat-assigned">0</h3>
+                  </div>
+                  <div class="col-6">
+                    <div class="text-secondary" style="font-size: 10px; font-weight:700; text-transform:uppercase;">Converted Leads</div>
+                    <h3 class="fw-bold mt-1 text-success m-0" id="profile-stat-converted">0</h3>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Column: Settings Forms & Danger block -->
+          <div class="col-lg-6">
+            <div class="d-flex flex-column gap-4">
+              
+              <!-- Core Account Form Card -->
+              <div class="card-premium p-4 animate-fade-in delay-2">
+                <h5 class="fw-bold mb-4" style="font-family:'Syne'">Account Details</h5>
+                
+                <form id="form-update-profile">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="profile-name" class="form-label fw-bold text-secondary" style="font-size:11px; text-transform:uppercase;">Full Name</label>
+                      <input type="text" class="form-control input-premium" id="profile-name" required>
+                    </div>
+                    
+                    <div class="col-12">
+                      <label for="profile-email" class="form-label fw-bold text-secondary" style="font-size:11px; text-transform:uppercase;">Email Address (Immutable)</label>
+                      <input type="email" class="form-control input-premium bg-light" id="profile-email" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="profile-phone" class="form-label fw-bold text-secondary" style="font-size:11px; text-transform:uppercase;">Phone Number</label>
+                      <input type="text" class="form-control input-premium" id="profile-phone">
+                    </div>
+                    
+                    <div class="col-md-6">
+                      <label for="profile-dept" class="form-label fw-bold text-secondary" style="font-size:11px; text-transform:uppercase;">Department</label>
+                      <input type="text" class="form-control input-premium" id="profile-dept">
+                    </div>
+
+                    <hr class="my-4 border-secondary-subtle">
+                    <h6 class="fw-bold" style="font-family:'Syne'">Reset Security Password</h6>
+                    <p class="text-secondary m-0" style="font-size: 11px;">Leave password fields blank to retain your current active password.</p>
+
+                    <div class="col-12">
+                      <label for="profile-password" class="form-label fw-bold text-secondary" style="font-size:11px; text-transform:uppercase;">New Password</label>
+                      <input type="password" class="form-control input-premium" id="profile-password" placeholder="At least 6 characters long">
+                    </div>
+
+                    <div class="col-12 text-end mt-4">
+                      <button type="submit" class="btn-pill-primary px-4 py-2" id="btn-save-profile-submit">
+                        Save Changes
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- DANGER ZONE: Account removal locks -->
+              <div class="card-premium p-4 animate-fade-in delay-3" style="border: 1px solid rgba(220, 38, 38, 0.2); background-color: rgba(220, 38, 38, 0.01);">
+                <h5 class="fw-bold text-danger mb-2" style="font-family:'Syne'">Danger Zone</h5>
+                <p class="text-secondary" style="font-size: 12px; line-height: 1.5;">Permanently deactivates and removes your agent profile from this CRM. Note: Administrators cannot delete themselves while retaining exclusive ownership controls.</p>
+                
+                <div class="text-start mt-3">
+                  <button class="btn btn-outline-danger btn-premium-press font-weight-bold px-4" id="btn-delete-own-account" style="border-radius: 50px; font-size:13px;">
+                    Delete Account Permanently
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+      
+    </div>
+    
+  </div>
+
+  <!-- Delete Own Account Confirmation Modal -->
+  <div class="modal fade modal-backdrop-blur" id="modal-delete-own-account" tabindex="-1" aria-labelledby="modalDeleteOwnLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+      <div class="modal-content modal-content-glass p-3 border-0">
+        <div class="modal-body text-center py-4">
+          <div class="mb-3 text-danger" style="font-size: 3rem;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <h4 class="fw-bold mb-2" style="font-family:'Syne'">Close Your Account?</h4>
+          <p class="text-secondary" style="font-size:13px; line-height:1.5;">Are you sure you want to permanently delete your agent profile? All active pipeline leads will be returned to administrator queues, and you will be logged out.</p>
+          <input type="hidden" id="delete-own-id">
+        </div>
+        <div class="d-flex gap-2 justify-content-center pb-3">
+          <button type="button" class="btn-ghost-secondary px-4" data-bs-dismiss="modal" style="border-radius:50px;">Cancel</button>
+          <button type="button" class="btn-pill-primary bg-danger text-white border-0 px-4" id="btn-confirm-delete-own" style="box-shadow:0 4px 14px rgba(220, 38, 38, 0.25); border-radius:50px;">Delete Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+  <!-- Custom scripts -->
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/profile.js"></script>
+</body>
+</html>
